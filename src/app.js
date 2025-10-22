@@ -6,6 +6,10 @@ const cors = require("cors");
 
 const app= express();
 
+const path = require('path');
+
+// Serve static files from 'public' folder
+app.use('/images', express.static(path.join(__dirname, '/images/upload')));
 
 app.use(cors({
     origin: "http://localhost:5173",
