@@ -14,11 +14,11 @@ const multerConfig= require("../utils/multerConfig")
                          
              const imagePaths = req.files.map(file => file.path);
 
-            //  if(!imagePaths){
-            //     res.status(400).send({message: "please upload Image !!"})
-            //  }else{
-            //     res.status(200).send({message: "Image Upload successfully"})
-            //  }
+             if(!imagePaths){
+                res.status(400).send({message: "please upload Image !!"})
+             }else{
+                res.status(200).send({message: "Image Upload successfully"})
+             }
 
              const solutions = new Solution({name,description,title,imageUrl: imagePaths})
        
@@ -31,5 +31,32 @@ const multerConfig= require("../utils/multerConfig")
         }    
 
     })
+
+    
+    solutionsRouter.get("/construction/solutions/:id", async (req, res) => {
+      try {
+          const { id } = req.params;
+
+            const item = await Solution.findById(id);
+
+            if (!item) {
+               return res.status(404).json({ message: 'Item not found' });
+            }
+            const imageUrl = item.imageUrl.map(img => `${img}`);
+
+             res.json({
+               id : item.id,
+               name: item.name,
+               title: item.title,
+               description: item.description,
+               imageUrl: imageUrl,
+             });
+            } catch (err) {
+              console.error('Error fetching item by ID:', err);
+             res.status(500).json({ message: 'Server error' });
+            }
+               
+             });
+
 
     module.exports = solutionsRouter;
