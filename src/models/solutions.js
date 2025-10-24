@@ -2,6 +2,9 @@ const mongoose = require('mongoose')
 
 
 const solutionsSchema = new mongoose.Schema({
+    prodType: {
+        type: String
+    },
     name: {
         type: String
     },
@@ -14,6 +17,9 @@ const solutionsSchema = new mongoose.Schema({
     imageUrl: {
             type: [String],
             default: "https://arpantraders.com/imjages/user-profile.png",             
+      },
+      imageName: {
+        type: [String]
       },
   
 },{timestamps:true,})
