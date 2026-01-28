@@ -60,5 +60,36 @@ const multerConfig= require("../utils/multerConfig")
                
              });
 
+    solutionsRouter.get("/construction/solutions", async (req, res) => {
+       try {
+    const solutions = await Solution.find();
+
+    if (!solutions || solutions.length === 0) {
+      return res.status(404).json({ message: "No solutions found" });
+    }
+
+    res.json(solutions);
+  } catch (err) {
+    console.error("Error fetching all solutions:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+solutionsRouter.get("/construction/solutions/type/:prodType", async (req, res) => {
+  try {
+    const { prodType } = req.params;
+    const solutions = await Solution.find({ prodType });
+
+    if (!solutions.length) {
+      return res.status(404).json({ message: "No matching product type found" });
+    }
+
+    res.json(solutions);
+  } catch (err) {
+    console.error("Error filtering by product type:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
 
     module.exports = solutionsRouter;
